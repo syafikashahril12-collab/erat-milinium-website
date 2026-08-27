@@ -3,14 +3,47 @@
 import { useState } from "react";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // NOTE: wire this up to an email API (e.g. Resend, Nodemailer via a
-    // /app/api/contact route) or a form service before going live.
-    // For now this just confirms the enquiry was captured client-side.
-    setStatus("sent");
+    setStatus("sending");
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      name: formData.get("name"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send enquiry.");
+      }
+
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    }
   }
 
   if (status === "sent") {
@@ -97,7 +130,7 @@ export default function ContactForm() {
           htmlFor="message"
           className="font-display text-xs uppercase tracking-widest text-harbor"
         >
-          Message
+          What do you need moved?
         </label>
         <textarea
           id="message"
@@ -108,11 +141,18 @@ export default function ContactForm() {
         />
       </div>
 
+      {status === "error" && (
+        <p className="text-sm text-red-600">
+          {errorMessage || "Something went wrong. Please try again."}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="mt-2 w-fit bg-rig px-8 py-3 font-display text-sm uppercase tracking-widest text-harbor transition-transform hover:scale-[1.03]"
+        disabled={status === "sending"}
+        className="mt-2 w-fit bg-rig px-8 py-3 font-display text-sm uppercase tracking-widest text-harbor transition-transform hover:scale-[1.03] disabled:opacity-60"
       >
-        Send Enquiry
+        {status === "sending" ? "Sending..." : "Send Enquiry"}
       </button>
     </form>
   );
