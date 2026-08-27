@@ -10,10 +10,9 @@ export default function ContactPage() {
       <section className="bg-midnight text-mist">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <p className="font-display text-sm uppercase tracking-[0.3em] text-rig">
-            Contact
           </p>
           <h1 className="mt-4 max-w-2xl font-display text-4xl uppercase leading-tight md:text-5xl">
-            Let&apos;s plan the move.
+            Connect With Us:
           </h1>
           <div className="horizon-rule mt-8 w-40" />
         </div>
