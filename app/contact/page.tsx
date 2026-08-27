@@ -88,7 +88,7 @@ export default function ContactPage() {
                 <dd className="mt-1 text-harbor/80">
                   Azam Mudzaffar Othman —{" "}
                   <a href="tel:+60125067843" className="hover:text-rig">
-                    012-506 7843
+                    +6012-506 7843
                   </a>
                 </dd>
               </div>
