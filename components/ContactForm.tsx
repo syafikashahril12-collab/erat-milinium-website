@@ -97,7 +97,7 @@ export default function ContactForm() {
           htmlFor="message"
           className="font-display text-xs uppercase tracking-widest text-harbor"
         >
-          What do you need moved?
+          Message
         </label>
         <textarea
           id="message"

@@ -63,9 +63,9 @@ export default function ContactPage() {
                   Operating Hours
                 </dt>
                 <dd className="mt-1 text-harbor/80">
-                  Mon – Fri: 9:00 AM – 5:30 PM
+                  Mon – Fri: 9:00 AM – 5:00 PM
                   <br />
-                  Sat: 9:00 AM – 12:30 PM
+                  Sat: 9:00 AM – 01:00 PM
                   <br />
                   (GMT+8)
                 </dd>

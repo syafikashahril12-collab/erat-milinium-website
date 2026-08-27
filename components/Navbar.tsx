@@ -9,7 +9,7 @@ const links = [
   { href: "/about", label: "Who We Are" },
   { href: "/services", label: "Services" },
   { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export default function Navbar() {
