@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(apiKey);
 
     const { error } = await resend.emails.send({
-      from: "ERAT MILINIUM Website <onboarding@resend.dev>",
+      from: "ERAT MILINIUM Website <no-reply@eratmilinium.com>",
       to: "erat_mili@yahoo.com",
       replyTo: email,
       subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
