@@ -45,6 +45,13 @@ const portCoverage: Region[] = [
     ports: [{ name: "Lumut Port", lat: 4.234, lng: 100.6199 }],
   },
   {
+    region: "Kedah",
+    ports: [
+      { name: "Langkawi Port (Kuah)", lat: 6.3061, lng: 99.8515 },
+      { name: "Kuala Kedah", lat: 6.1085, lng: 100.291 },
+    ],
+  },
+    {
     region: "Penang",
     ports: [{ name: "Penang Port", lat: 5.4141, lng: 100.355 }],
   },
